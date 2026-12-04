@@ -3,45 +3,245 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Walkie – hold a button, talk, and your friends hear you</title>
-<meta name="description" content="Walkie is a walkie-talkie app for friends: hold a button, talk, and your friends hear you.">
+<title>Walkie – Hold to talk. They hear it instantly.</title>
+<meta name="description" content="Walkie is a push-to-talk walkie-talkie app for friends. Hold a button, talk, and their phone plays your voice right away, even when it's locked.">
+<meta name="theme-color" content="#0b0c10">
+<link rel="canonical" href="https://mohdzaidnawaz.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Walkie">
+<meta property="og:title" content="Walkie – Hold to talk. They hear it instantly.">
+<meta property="og:description" content="A push-to-talk walkie-talkie for friends. Your voice plays on their phone right away, even when it's locked.">
+<meta property="og:url" content="https://mohdzaidnawaz.github.io/">
+<meta property="og:image" content="https://mohdzaidnawaz.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Walkie. Hold to talk. They hear it instantly.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/site.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a class="logo" href="/">Walkie<span>.</span></a>
-    <div class="links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
 
-  <section class="hero">
-    <h1>Hold a button, talk,<br>and your friends hear you.</h1>
-    <p>Walkie is a walkie-talkie for your friends. No typing and no calling. Hold the big button, say something, and let go. Your friend hears it right away, even with their phone locked.</p>
-    <div class="button" aria-hidden="true">Hold to talk</div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Walkie home">Walkie<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#get">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Live voice, even on a locked phone</p>
+        <h1 id="hero-title">Hold to talk.<br><span class="hl">They hear it instantly.</span></h1>
+        <p class="lead">A walkie-talkie for your friends. No typing, no calling: hold the button, say it, let go, and it plays on their phone right away.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#get">Get the app</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="note">Android · Free · No ads</p>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone" role="img" aria-label="Walkie's home screen: a grid of friends with coloured avatars and a big yellow talk button at the bottom.">
+          <div class="screen" aria-hidden="true">
+            <div class="m-top"><span class="m-logo">Walkie<span>.</span></span><span class="m-gear"></span></div>
+            <div class="m-pills"><span class="m-pill"></span><span class="m-pill"></span><span class="m-pill"></span></div>
+            <div class="m-grid">
+              <div class="m-tile sel"><span class="m-av" style="background:#5b8def">M</span><span class="m-name">Mom</span><span class="m-online"></span></div>
+              <div class="m-tile"><span class="m-av" style="background:#ff6b6b">B</span><span class="m-name">Bestie</span><span class="m-badge">2</span></div>
+              <div class="m-tile sel"><span class="m-av" style="background:#b57bff">T</span><span class="m-name">Team</span></div>
+              <div class="m-tile"><span class="m-av" style="background:#ff8fb1">C</span><span class="m-name">Coach</span><span class="m-online"></span></div>
+              <div class="m-tile"><span class="m-av" style="background:#2ec4a6">G</span><span class="m-name">Gym crew</span></div>
+              <div class="m-tile"><span class="m-av ring">+</span><span class="m-name">New group</span></div>
+              <div class="m-tile"><span class="m-av" style="background:#f2994a">R</span><span class="m-name">Roomie</span></div>
+              <div class="m-tile"><span class="m-av" style="background:#4fb3ff">D</span><span class="m-name">Dad</span></div>
+              <div class="m-tile"><span class="m-av ring">#</span><span class="m-name">New channel</span></div>
+            </div>
+            <div class="m-recent"><span class="m-chip"></span><span class="m-chip"></span><span class="m-chip"></span></div>
+            <div class="m-talk">
+              <span class="m-hint">Hold to talk to Mom and Team</span>
+              <span class="m-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#141414"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="float-card float-a" aria-hidden="true">
+          <span class="ic" style="background:rgba(255,77,94,.16)">🔊</span>
+          <span>Bestie is talking…<small>Phone locked</small></span>
+        </div>
+        <div class="float-card float-b" aria-hidden="true">
+          <span class="ic" style="background:rgba(255,210,63,.14)">👂</span>
+          <span>Heard<small>just now</small></span>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="grid">
-    <div class="card"><h3>🎙️ Talk instantly</h3><p>Pick one friend, several, or everyone. Hold, talk for up to 30 seconds, then release to send.</p></div>
-    <div class="card"><h3>🔊 Hear it live</h3><p>Messages play out loud as they arrive (Android). Quiet mode, quiet hours and status like "Driving" keep them silent when you need it.</p></div>
-    <div class="card"><h3>👥 Friends only</h3><p>Only people you accept as friends can talk to you. Mute, block and report are always one tap away.</p></div>
-    <div class="card"><h3>#️⃣ Channels</h3><p>Small rooms of up to 10 people who all hear each other. Members join by accepting an invitation.</p></div>
-    <div class="card"><h3>⏳ Gone in 24 hours</h3><p>Voice messages delete themselves after a day, unless you choose to keep (star) one for yourself.</p></div>
-    <div class="card"><h3>🚫 No ads</h3><p>No ads, no tracking, and we never sell your data. See the <a href="/privacy.html">privacy policy</a>.</p></div>
+  <section id="features" class="alt" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Why Walkie</p>
+        <h2 id="features-title">Talking should be as quick as thinking.</h2>
+        <p>Voice notes you have to open, calls you have to answer. Walkie just plays.</p>
+      </div>
+      <div class="features">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>Works on a locked phone</h3>
+          <p>Your voice plays out loud the moment it arrives, even with their screen off or the app closed (Android).</p>
+        </article>
+        <article class="card reveal d1">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+          <h3>Quiet when you need it</h3>
+          <p>Quiet mode, quiet hours and a status like "Driving" turn messages into silent notifications. Play them when you're ready.</p>
+        </article>
+        <article class="card reveal d2">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg></div>
+          <h3>Groups and channels</h3>
+          <p>Talk to one friend, a group, or everyone at once. Channels are small rooms of up to 10 people who all hear each other.</p>
+        </article>
+        <article class="card reveal d3">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Private, no ads</h3>
+          <p>Only friends you accept can reach you. No ads, no tracking, and voice clips delete themselves after 24 hours.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section class="doc">
-    <h2>Getting Walkie</h2>
-    <p>Walkie is currently in a small private test on Android. Sign in with Google or with a code sent to your email, choose a username, and add friends by their username or an invite link.</p>
-    <h2>Contact</h2>
-    <p>Questions, problems or requests about your data: <a href="mailto:walkie-help@googlegroups.com">walkie-help@googlegroups.com</a></p>
-    <h2>Delete your account</h2>
-    <p>You can delete your account and data at any time in the app (Settings → Delete account) or by email. See <a href="/delete-account.html">how to delete your account</a>.</p>
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Three steps. No learning curve.</h2>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <h3>Add your friends</h3>
+          <p>Find them by username, scan their QR code, or send an invite link.</p>
+        </li>
+        <li class="step reveal d1">
+          <h3>Pick and hold</h3>
+          <p>Tap one friend, a group or everyone. Hold the big yellow button and talk, for up to 30 seconds.</p>
+        </li>
+        <li class="step reveal d2">
+          <h3>Let go. They hear it.</h3>
+          <p>Release to send. It plays on their phone right away, and they can hold to reply.</p>
+        </li>
+      </ol>
+    </div>
   </section>
 
-  <footer>
-    <a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of use</a><a href="/delete-account.html">Delete account</a><a href="mailto:walkie-help@googlegroups.com">Contact</a>
-    <div>© 2026 Walkie</div>
-  </footer>
-</div>
+  <section id="get" class="alt" aria-labelledby="get-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Get the app</p>
+        <h2 id="get-title">Walkie is in a small private test.</h2>
+        <p>It's Android-only for now and not in the Play Store yet. Ask for an install link and we'll send one.</p>
+      </div>
+      <div class="get">
+        <div class="panel highlight reveal">
+          <h3>Ask for an install link</h3>
+          <p>Email us and say you'd like to try Walkie. We'll reply with a link to install it on your Android phone.</p>
+          <p><a class="mail" href="mailto:walkie-help@googlegroups.com?subject=Walkie%20install%20link">walkie-help@googlegroups.com</a></p>
+          <a class="btn btn-primary" href="mailto:walkie-help@googlegroups.com?subject=Walkie%20install%20link">Email for an install link</a>
+        </div>
+        <div class="panel reveal d1">
+          <h3>Installing on Android</h3>
+          <ol class="checklist">
+            <li><div><strong>Open the link on your phone</strong><span>Download Walkie and tap Install.</span></div></li>
+            <li><div><strong>Allow unknown sources if asked</strong><span>Android may ask to allow installs from your browser: Settings → Apps → your browser → Install unknown apps → Allow.</span></div></li>
+            <li><div><strong>Open Walkie and sign in</strong><span>Use Google or a code sent to your email, pick a username, and allow the microphone and notifications.</span></div></li>
+            <li><div><strong>Set battery to Unrestricted</strong><span>Settings → Apps → Walkie → Battery → Unrestricted. This lets messages play while your phone is locked.</span></div></li>
+          </ol>
+          <p class="tip">On Samsung, also check Settings → Battery → Background usage limits, and make sure Walkie isn't in "Sleeping apps".</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">Good questions.</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>How long are voice messages kept?</summary>
+          <div class="answer">
+            <p>Voice clips are deleted automatically about 24 hours after they're sent. The only exception is a clip you star to keep for yourself (up to 20); it stays until you remove it or delete your account.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How do I delete my account?</summary>
+          <div class="answer">
+            <p>In the app: Settings → Delete account. It's removed right away, with your friends, messages and clips.</p>
+            <p>Can't use the app? See <a href="/delete-account.html">how to delete your account</a> or email <a href="mailto:walkie-help@googlegroups.com">walkie-help@googlegroups.com</a> from the address you signed in with.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is there an iPhone version?</summary>
+          <div class="answer">
+            <p>Not yet. Walkie is Android-only for now; an iPhone version is planned for later.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Can strangers send me messages?</summary>
+          <div class="answer">
+            <p>No. Only people you've accepted as friends can talk to you, and you can mute, block or report anyone in two taps.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What if I'm in a meeting?</summary>
+          <div class="answer">
+            <p>Switch on Quiet mode, set quiet hours, or set your status to Busy. Messages then arrive as silent notifications and play only when you tap them.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div class="cta-round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#141414"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </div>
+        <h2 id="cta-title">Ready to talk?</h2>
+        <p>Ask for an install link and be one of the first to try Walkie.</p>
+        <a class="btn btn-primary" href="#get">Get the app</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/">Walkie<span>.</span></a>
+      <p class="tag">Hold to talk. They hear it instantly.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/privacy.html">Privacy policy</a></li>
+      <li><a href="/terms.html">Terms of use</a></li>
+      <li><a href="/delete-account.html">Delete account</a></li>
+      <li><a href="mailto:walkie-help@googlegroups.com">Contact</a></li>
+    </ul>
+    <p class="copy">© 2026 Walkie · <a href="mailto:walkie-help@googlegroups.com">walkie-help@googlegroups.com</a></p>
+  </div>
+</footer>
 </body>
 </html>
