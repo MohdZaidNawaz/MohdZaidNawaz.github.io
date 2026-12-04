@@ -46,7 +46,7 @@
   <ul>
     <li>We only collect what the app needs to work: your account, your friends, and the voice messages you send.</li>
     <li>Voice messages are stored privately and are <strong>deleted automatically after 24 hours</strong>, except clips you choose to keep for yourself.</li>
-    <li>No ads, no analytics or tracking tools, and we <strong>never sell</strong> your data.</li>
+    <li>No ads, no analytics or tracking tools, and we <strong>never sell</strong> your data. If the app crashes it can send a technical crash report (no names, no messages, no audio); you can switch that off in Settings.</li>
     <li>You can delete your account and its data at any time in the app: <strong>Settings → Delete account</strong>.</li>
   </ul>
 
@@ -62,9 +62,11 @@
     <tr><td><strong>Status and settings:</strong> your status (for example "Driving") and when it clears, Quiet mode, quiet hours with your time zone, the friends you let through during quiet hours, per-friend sounds, and whether you share "heard" receipts.</td><td>To decide whether a message plays out loud or arrives silently, and to show your status to friends.</td></tr>
     <tr><td><strong>Nudges and online status:</strong> a nudge you send (who, to whom, when), your last-active time, and whether you show your online status.</td><td>To deliver nudges, and to show friends "online now" / "active 5m ago". You can switch online status off in Settings; then you appear offline and your last-active time is hidden.</td></tr>
     <tr><td><strong>Device push token</strong> and the type of device (Android or iOS).</td><td>To deliver messages and notifications to your phone.</td></tr>
+    <tr><td><strong>Crash reports</strong> (only if the app crashes or hits an error, and only while <strong>Settings → Send crash reports</strong> is on, which it is by default): the error and where in the app's code it happened, the phone model, Android version, app version, build number and update ID, plus a short list of the app's recent technical steps. Personal details are removed on the phone before sending: no name, email, username, account ID, friends, messages, voice audio, photos or links.</td><td>To find and fix bugs that make the app crash. Switch it off at any time in Settings; nothing is sent after that.</td></tr>
   </table>
-  <p>The app also asks for these phone permissions: the <strong>microphone</strong> (used only while you hold the talk button), <strong>notifications</strong>, the <strong>system photo picker</strong> (only the one photo you pick is used), vibration, and permission to keep running in the background so messages can play while the phone is locked. "Always listening" is an optional setting you can switch on or off.</p>
-  <p>We do <strong>not</strong> collect your location, your contacts, your phone number, or anything you do in other apps. The app contains no advertising, analytics or crash-reporting tools. The "is recording…" indicator and the "online now" dot are sent live to your friends and are never stored.</p>
+  <p>The app also asks for these phone permissions: the <strong>microphone</strong> (used only while you talk: hold the talk button, or hold your earphones' button with the app open), the <strong>camera</strong> (only when you choose to take a profile photo or scan a friend's QR code), <strong>notifications</strong>, the <strong>system photo picker</strong> (only the one photo you pick is used), vibration, and permission to keep running in the background so messages can play while the phone is locked. "Always listening" is an optional setting you can switch on or off. While a message plays, the app reads the phone's <strong>proximity sensor</strong> (no permission needed) to switch to the earpiece when you hold the phone to your ear; the sensor is not read at any other time and nothing from it is stored or sent.</p>
+  <p>Some things happen <strong>only on your phone</strong> and are never sent anywhere separately: voice effects (Chipmunk, Deep, Robot) are applied to your clip before it is sent, "Clean up my voice" uses your phone's own noise and echo reduction while you record, and a clip that could not be sent (no signal) waits on your phone until it can be sent, for at most 24 hours.</p>
+  <p>We do <strong>not</strong> collect your location, your contacts, your phone number, or anything you do in other apps. The app contains no advertising or analytics tools. The "is recording…" indicator and the "online now" dot are sent live to your friends and are never stored.</p>
 
   <h2>2. Who can see your information</h2>
   <ul>
@@ -81,7 +83,8 @@
     <li><strong>Supabase:</strong> sign-in, database, private file storage (voice clips and photos) and server functions. Our project is hosted in India (Mumbai region).</li>
     <li><strong>Google:</strong> Google Sign-In (if you choose it) and Firebase Cloud Messaging, which delivers messages and notifications to your phone. Firebase may use a device-specific installation identifier for this.</li>
     <li><strong>Cloudflare:</strong> a small relay (a Cloudflare Worker) that forwards the app's connections to Supabase so the app works on networks that block Supabase. It does not store or log the content it forwards.</li>
-    <li><strong>Expo:</strong> used to build the app and to host the app download.</li>
+    <li><strong>Expo:</strong> used to build the app, to host the app download, and to deliver app updates (when the app checks for an update it sends technical details such as the app version and update channel).</li>
+    <li><strong>Sentry</strong> (Functional Software, Inc.): receives the crash reports described above, if crash reports are switched on. We ask Sentry not to store IP addresses.</li>
   </ul>
   <p>Walkie's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We use Google sign-in data only to sign you in and run your account.</p>
 
@@ -92,6 +95,7 @@
     <li><strong>Invite links:</strong> valid for 7 days and removed about a day after they expire.</li>
     <li><strong>Nudges:</strong> deleted automatically about 24 hours after sending. <strong>Last-active time:</strong> until you delete your account.</li>
     <li><strong>Push tokens:</strong> until you sign out, delete your account, or the token stops working.</li>
+    <li><strong>Crash reports:</strong> kept by Sentry for about 30 days (their free plan), then deleted automatically. They contain no account ID, so they cannot be linked to your account.</li>
     <li><strong>Your account, profile, friends, channels and settings:</strong> until you delete your account.</li>
     <li><strong>Reports:</strong> kept so we can deal with abuse. If an account involved is deleted, the report no longer points to that account.</li>
   </ul>
