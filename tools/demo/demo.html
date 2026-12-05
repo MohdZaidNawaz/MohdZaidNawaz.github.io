@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Walkie demo (render source)</title>
+<!--
+  Render source for assets/demo.mp4. Not part of the site's pages.
+  Every frame is a pure function of the time t: render.mjs calls window.setTimeline(T) once and
+  window.renderAt(t) for each frame, then screenshots it. Open this file in a browser and add
+  ?preview to watch it play in real time (uses a built-in sample timeline).
+-->
+<style>
+  :root { --bg:#0b0c10; --card:#1a1c23; --line:#252833; --text:#f4f4f6; --muted:#a3a7b3; --accent:#ffd23f; --accent-text:#141414; --live:#ff4d5e; --ok:#34d27b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1080px; overflow: hidden; background: var(--bg); }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--text); -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(900px 600px at 50% 35%, rgba(255,210,63,.10), transparent 60%), radial-gradient(700px 500px at 80% 100%, rgba(91,141,239,.08), transparent 60%), var(--bg); }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+  .abs { position: absolute; }
+
+  /* Logo + end card */
+  .word { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: -0.05em; }
+  .word span { display: inline-block; }
+  .dot { color: var(--accent); }
+  .tag { position: absolute; left: 0; right: 0; text-align: center; color: var(--muted); font-weight: 600; }
+
+  /* Phones */
+  .plabel { position: absolute; top: 58px; width: 360px; text-align: center; font-size: 20px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+  .phone { position: absolute; top: 104px; width: 360px; height: 752px; border-radius: 54px; background: #050507; padding: 12px;
+    box-shadow: 0 0 0 2px #2b2e37, 0 0 0 10px #14161c, 0 40px 80px -20px rgba(0,0,0,.8), 0 0 120px -40px rgba(255,210,63,.35); }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 43px; overflow: hidden; background: #0e0f13; padding: 40px 16px 18px; display: flex; flex-direction: column; }
+  .screen::before { content: ""; position: absolute; top: 13px; left: 50%; width: 13px; height: 13px; margin-left: -6.5px; border-radius: 50%; background: #000; box-shadow: 0 0 0 2px #15171d; z-index: 9; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-weight: 900; font-size: 27px; letter-spacing: -0.04em; }
+  .logo span { color: var(--accent); }
+  .gear { width: 32px; height: 32px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); }
+  .pills { display: flex; gap: 7px; margin: 12px 0 14px; align-items: center; height: 30px; }
+  .pill { height: 28px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); padding: 0 12px; font-size: 13px; font-weight: 700; color: #d9dbe1; display: flex; align-items: center; gap: 8px; }
+  .switch { width: 38px; height: 22px; border-radius: 999px; background: #3a3d48; position: relative; }
+  .knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .tile { background: var(--card); border-radius: 17px; padding: 12px 4px 9px; display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; }
+  .av { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #fff; position: relative; }
+  .av.ring { border: 2px dashed #5d616c; background: transparent; color: #8b8f9c; font-size: 22px; }
+  .av.chan { border-radius: 16px; font-size: 24px; }
+  .cluster { width: 52px; height: 52px; position: relative; }
+  .cluster i { position: absolute; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 12px; color: #fff; box-shadow: 0 0 0 2px var(--card); }
+  .name { font-size: 13px; font-weight: 600; color: #d9dbe1; white-space: nowrap; }
+  .sel { position: absolute; inset: 0; border-radius: 17px; box-shadow: inset 0 0 0 3px var(--accent); opacity: 0; }
+  .recbadge { position: absolute; top: -9px; right: -22px; height: 26px; padding: 0 8px 0 7px; border-radius: 999px; background: #0b0c10; border: 1px solid #343846;
+    display: flex; align-items: center; gap: 3px; opacity: 0; }
+  .recbadge svg { width: 14px; height: 14px; }
+  .recbadge b { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: block; }
+  .recent { margin-top: 14px; display: flex; gap: 7px; height: 44px; }
+  .chip { flex: 0 0 auto; height: 44px; width: 104px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+  .chip.real { width: auto; padding: 0 12px 0 6px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #d9dbe1; opacity: 0; }
+  .chip.real .mini { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; }
+  .chip.real small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+  .talk { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative; }
+  .hint { font-size: 14px; color: #8b8f9c; font-weight: 600; height: 20px; white-space: nowrap; }
+  .btnwrap { position: relative; width: 104px; height: 104px; }
+  .btn { position: absolute; inset: 0; border-radius: 50%; background: var(--accent); display: grid; place-items: center; box-shadow: 0 0 0 12px rgba(255,210,63,.16); }
+  .btn svg { width: 36px; height: 36px; }
+  .wave { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--accent); opacity: 0; }
+  .timer { position: absolute; top: -84px; left: 50%; transform: translateX(-50%); background: #2a1518; color: #ffd7db; border: 1px solid #5a2a31; border-radius: 999px; padding: 4px 12px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 7px; opacity: 0; }
+  .timer i { width: 9px; height: 9px; border-radius: 50%; background: var(--live); display: block; }
+  .sent { position: absolute; inset: 0; border-radius: 50%; background: var(--ok); display: grid; place-items: center; opacity: 0; }
+  .sent svg { width: 46px; height: 46px; }
+  .finger { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(255,255,255,.28); border: 2px solid rgba(255,255,255,.75); opacity: 0; pointer-events: none; z-index: 20; }
+  .finger.ringfx { background: transparent; }
+
+  /* Lock screen + notifications */
+  .lock { position: absolute; inset: 0; background: linear-gradient(160deg, #241a3d 0%, #121320 55%, #0b0c10 100%); opacity: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; padding-top: 70px; }
+  .clock { font-size: 84px; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+  .date { margin-top: 10px; font-size: 17px; font-weight: 600; color: #c9cbd3; }
+  .lockicon { position: absolute; bottom: 36px; left: 50%; margin-left: -14px; width: 28px; height: 28px; }
+  .note { position: absolute; left: 12px; right: 12px; border-radius: 22px; background: rgba(34,36,46,.96); border: 1px solid #343846; padding: 14px 14px 14px; opacity: 0; z-index: 7; }
+  .note .head { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 700; }
+  .note .appic { width: 22px; height: 22px; border-radius: 7px; background: var(--accent); display: grid; place-items: center; }
+  .note .appic svg { width: 13px; height: 13px; }
+  .note .title { margin-top: 8px; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .note .sub { margin-top: 3px; font-size: 14px; color: #c9cbd3; font-weight: 600; }
+  .bars { display: flex; gap: 4px; align-items: center; height: 34px; margin-top: 10px; }
+  .bars i { display: block; width: 5px; border-radius: 3px; background: var(--accent); height: 6px; }
+  .spk { width: 34px; height: 34px; flex: 0 0 auto; }
+
+  /* Facts */
+  .facts { position: absolute; left: 110px; right: 40px; top: 250px; display: flex; flex-direction: column; gap: 46px; }
+  .fact { display: flex; align-items: center; gap: 30px; opacity: 0; }
+  .fact .ic { width: 96px; height: 96px; border-radius: 30px; background: rgba(255,210,63,.13); border: 2px solid rgba(255,210,63,.35); display: grid; place-items: center; flex: 0 0 auto; }
+  .fact .ic svg { width: 50px; height: 50px; }
+  .fact span { font-size: 50px; white-space: nowrap; font-weight: 900; letter-spacing: -0.03em; }
+
+  /* Captions */
+  #cap { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); max-width: 960px; width: max-content; text-align: center;
+    background: rgba(5,5,8,.82); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 14px 28px 16px; font-size: 34px; line-height: 1.25; font-weight: 700; color: #fff; opacity: 0; z-index: 50; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- 1. Logo -->
+  <div class="layer" id="L-logo">
+    <div class="word" id="logoWord" style="top:330px;font-size:190px"></div>
+    <div class="tag" id="logoTag" style="top:600px;font-size:40px">A walkie-talkie for you and your friends.</div>
+  </div>
+
+  <!-- 2-6. Phones -->
+  <div class="layer" id="L-phones">
+    <div class="plabel" id="labA">Sam's phone</div>
+    <div class="plabel" id="labB">Bestie's phone</div>
+    <div class="phone" id="phA"><div class="screen" id="scA"></div></div>
+    <div class="phone" id="phB"><div class="screen" id="scB"></div></div>
+  </div>
+
+  <!-- 7. Facts -->
+  <div class="layer" id="L-facts">
+    <div class="facts">
+      <div class="fact" id="f0"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div><span>Clips disappear after 24 hours</span></div>
+      <div class="fact" id="f1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><span>No ads</span></div>
+      <div class="fact" id="f2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><span>No tracking</span></div>
+    </div>
+  </div>
+
+  <!-- 8. End card -->
+  <div class="layer" id="L-end">
+    <div class="abs" id="endBtn" style="left:470px;top:190px;width:140px;height:140px;border-radius:50%;background:#ffd23f;display:grid;place-items:center">
+      <svg viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#141414"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </div>
+    <div class="word" style="top:370px;font-size:170px">Walkie<span class="dot">.</span></div>
+    <div class="tag" id="endTag" style="top:600px;font-size:58px;color:#fff;font-weight:800;letter-spacing:-0.02em">Hold to talk.</div>
+    <div class="tag" id="endUrl" style="top:700px;font-size:34px;color:#ffd23f;font-weight:700">mohdzaidnawaz.github.io</div>
+  </div>
+
+  <div id="cap"></div>
+</div>
+
+<script>
+const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#141414"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const MIC_Y = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#ffd23f"/><path d="M5 11a7 7 0 0 0 14 0"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#06210f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const C = { mom:'#5b8def', bestie:'#ff6b6b', sam:'#f2994a', team:'#b57bff', squad:'#2ec4a6' };
+
+function tile(id, name, avatar) { return `<div class="tile" id="${id}"><div class="sel"></div>${avatar}<span class="name">${name}</span></div>`; }
+const av = (letter, color, extra = '') => `<div class="av" style="background:${color}">${letter}${extra}</div>`;
+const cluster = `<div class="cluster"><i style="left:0;top:2px;background:${C.mom}">M</i><i style="left:20px;top:0;background:${C.bestie}">B</i><i style="left:10px;top:22px;background:${C.sam}">S</i></div>`;
+const chan = `<div class="av chan" style="background:${C.squad}">#</div>`;
+const recBadge = (id) => `<div class="recbadge" id="${id}">${MIC_Y}<b></b><b></b><b></b></div>`;
+
+document.getElementById('scA').innerHTML = `
+  <div class="top"><span class="logo">Walkie<span>.</span></span><span class="gear"></span></div>
+  <div class="pills"><span class="pill">Select everyone</span></div>
+  <div class="grid">
+    ${tile('aMom', 'Mom', av('M', C.mom))}
+    ${tile('aBestie', 'Bestie', av('B', C.bestie))}
+    ${tile('aTeam', 'Team', cluster)}
+    ${tile('aSquad', '# Squad', chan)}
+    ${tile('aNg', 'New group', '<div class="av ring">+</div>')}
+    ${tile('aNc', 'New channel', '<div class="av ring">#</div>')}
+  </div>
+  <div class="recent"><div class="chip real" id="aChip"><span class="mini" style="background:${C.bestie}">B</span><span>Bestie<small id="aChipState">✓ Sent</small></span></div><div class="chip"></div><div class="chip"></div></div>
+  <div class="talk">
+    <div class="hint" id="aHint">Tap a friend</div>
+    <div class="btnwrap" id="aBtnWrap">
+      <div class="timer" id="aTimer"><i></i><span id="aTimerText">0:00</span></div>
+      <div class="wave" id="aW0"></div><div class="wave" id="aW1"></div><div class="wave" id="aW2"></div>
+      <div class="btn" id="aBtn">${MIC}</div>
+      <div class="sent" id="aSent">${CHECK}</div>
+    </div>
+  </div>
+  <div class="finger" id="aFinger"></div>`;
+
+document.getElementById('scB').innerHTML = `
+  <div class="top"><span class="logo">Walkie<span>.</span></span><span class="gear"></span></div>
+  <div class="pills"><span class="pill" id="bQuietPill"><span id="bQuietIc">🔔</span> Quiet <span class="switch" id="bSwitch"><span class="knob" id="bKnob"></span></span></span></div>
+  <div class="grid">
+    ${tile('bSam', 'Sam', av('S', C.sam, recBadge('bRec')))}
+    ${tile('bMom', 'Mom', av('M', C.mom))}
+    ${tile('bTeam', 'Team', cluster)}
+    ${tile('bSquad', '# Squad', chan)}
+    ${tile('bNg', 'New group', '<div class="av ring">+</div>')}
+    ${tile('bNc', 'New channel', '<div class="av ring">#</div>')}
+  </div>
+  <div class="recent"><div class="chip"></div><div class="chip"></div><div class="chip"></div></div>
+  <div class="talk"><div class="hint">Tap a friend</div><div class="btnwrap"><div class="btn">${MIC}</div></div></div>
+  <div class="lock" id="bLock">
+    <div class="clock">9:41</div><div class="date">Friday, 5 December</div>
+    <svg class="lockicon" viewBox="0 0 24 24" fill="none" stroke="#c9cbd3" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+  </div>
+  <div class="note" id="bNote" style="top:250px">
+    <div class="head"><span class="appic">${MIC}</span>Walkie · now</div>
+    <div class="title"><svg class="spk" id="bSpk" viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="#ffd23f"/><path id="bArc1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path id="bArc2" d="M18 7a7 7 0 0 1 0 10"/></svg>Playing from Sam</div>
+    <div class="bars" id="bBars">${'<i></i>'.repeat(22)}</div>
+  </div>
+  <div class="note" id="bQNote" style="top:46px">
+    <div class="head"><span class="appic">${MIC}</span>Walkie · now</div>
+    <div class="title">🔕 Mom · voice message</div>
+    <div class="sub">Quiet mode: waiting silently. Tap to play.</div>
+  </div>
+  <div class="finger" id="bFinger"></div>`;
+
+// Logo letters
+document.getElementById('logoWord').innerHTML = 'Walkie'.split('').map((c) => `<span>${c}</span>`).join('') + '<span class="dot" id="logoDot">.</span>';
+
+// ───────── helpers ─────────
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (x) => 1 - Math.pow(1 - x, 3);
+const eio = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const win = (t, a, b, f = 0.35) => Math.min(p(t, a, a + f), 1 - p(t, b - f, b));
+function set(id, css) { const el = typeof id === 'string' ? $(id) : id; for (const k in css) el.style[k] = css[k]; }
+
+// Centre of an element relative to its phone screen (for the finger indicator).
+function centerIn(el, screen) {
+  let x = el.offsetWidth / 2, y = el.offsetHeight / 2, n = el;
+  while (n && n !== screen) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+  return { x, y };
+}
+function finger(id, target, t, at, holdUntil) {
+  const f = $(id), scr = f.parentElement, c = centerIn($(target), scr);
+  const end = holdUntil ?? at + 0.45;
+  const vis = t >= at - 0.25 && t <= end + 0.3;
+  if (!vis) { f.style.opacity = 0; return; }
+  const appear = p(t, at - 0.25, at), leave = p(t, end, end + 0.3);
+  const press = holdUntil ? 1 : 1 - p(t, at + 0.15, at + 0.45);
+  f.style.left = c.x + 'px'; f.style.top = c.y + 'px';
+  f.style.opacity = (appear * (1 - leave)).toFixed(3);
+  f.style.transform = `scale(${(1.25 - 0.3 * eo(appear) - 0.1 * press).toFixed(3)})`;
+}
+
+let T = null;
+window.setTimeline = (timeline) => { T = timeline; };
+
+window.renderAt = (t) => {
+  const S = T.seg;
+  // ── layers
+  set('L-logo', { opacity: (1 - p(t, S[1].s - 0.35, S[1].s + 0.05)).toFixed(3) });
+  set('L-phones', { opacity: win(t, S[1].s - 0.35, S[5].e + 0.05, 0.4).toFixed(3) });
+  set('L-facts', { opacity: win(t, S[6].s - 0.2, S[6].e + 0.1, 0.4).toFixed(3) });
+  set('L-end', { opacity: p(t, S[7].s - 0.2, S[7].s + 0.3).toFixed(3) });
+
+  // ── 1. logo reveal
+  const letters = $('logoWord').children;
+  for (let i = 0; i < letters.length - 1; i++) {
+    const k = eo(p(t, 0.15 + i * 0.07, 0.65 + i * 0.07));
+    letters[i].style.opacity = k.toFixed(3);
+    letters[i].style.transform = `translateY(${((1 - k) * 60).toFixed(1)}px)`;
+  }
+  const d = p(t, 0.75, 1.15);
+  set('logoDot', { opacity: d > 0 ? 1 : 0, transform: `scale(${(d > 0 ? back(d) : 0).toFixed(3)})`, transformOrigin: '50% 80%' });
+  const tg = eo(p(t, T.tagline - 0.1, T.tagline + 0.5));
+  set('logoTag', { opacity: tg.toFixed(3), transform: `translateY(${((1 - tg) * 24).toFixed(1)}px)` });
+
+  // ── phone positions (two side by side, then A alone in the centre for groups/channels)
+  const toCenter = eio(p(t, S[5].s - 0.1, S[5].s + 0.6));
+  const ax = 110 + (360 - 110) * toCenter;
+  const intro = eo(p(t, S[1].s - 0.35, S[1].s + 0.35));
+  set('phA', { left: ax + 'px', transform: `translateY(${((1 - intro) * 40).toFixed(1)}px)` });
+  set('labA', { left: ax + 'px' });
+  set('phB', { left: '610px', opacity: (1 - p(t, S[5].s - 0.2, S[5].s + 0.3)).toFixed(3), transform: `translateY(${((1 - intro) * 40).toFixed(1)}px)` });
+  set('labB', { left: '610px', opacity: (1 - p(t, S[5].s - 0.2, S[5].s + 0.3)).toFixed(3) });
+  // Sam's phone dims while the story is on Bestie's phone (Quiet mode)
+  const dimA = 1 - 0.6 * win(t, S[4].s, S[5].s + 0.1, 0.4);
+  set('phA', { opacity: dimA.toFixed(3) });
+  set('labA', { opacity: dimA.toFixed(3) });
+
+  // ── Phone A: select Bestie, record, send
+  const selB = p(t, T.tap, T.tap + 0.2) * (1 - p(t, S[5].s, S[5].s + 0.3));
+  set($('aBestie').querySelector('.sel'), { opacity: selB.toFixed(3) });
+  set('aBestie', { transform: `scale(${(1 - 0.06 * Math.sin(Math.PI * p(t, T.tap, T.tap + 0.3))).toFixed(3)})` });
+
+  const rec = t >= T.holdS && t < T.holdE;
+  const press = p(t, T.holdS, T.holdS + 0.12) * (1 - p(t, T.holdE, T.holdE + 0.12));
+  set('aBtn', { transform: `scale(${(1 - 0.1 * press).toFixed(3)})`, background: press > 0.5 ? '#f2c200' : '#ffd23f' });
+  for (let k = 0; k < 3; k++) {
+    const ph = rec ? (((t - T.holdS) * 0.9 + k / 3) % 1) : 0;
+    set('aW' + k, { opacity: rec ? ((1 - ph) * 0.6 * p(t, T.holdS, T.holdS + 0.3)).toFixed(3) : 0, transform: `scale(${(1 + ph * 1.1).toFixed(3)})` });
+  }
+  const tim = win(t, T.holdS + 0.05, T.holdE + 0.25, 0.2);
+  set('aTimer', { opacity: tim.toFixed(3) });
+  if (rec) $('aTimerText').textContent = '0:0' + Math.floor(t - T.holdS);
+  set($('aTimer').querySelector('i'), { opacity: (0.4 + 0.6 * (Math.sin(t * 8) > 0 ? 1 : 0)).toFixed(2) });
+  finger('aFinger', t < T.tap + 1 ? 'aBestie' : 'aBtn', t, t < T.tap + 1 ? T.tap : T.holdS, t < T.tap + 1 ? undefined : T.holdE);
+
+  const sentK = p(t, T.holdE, T.holdE + 0.35);
+  const sentOut = p(t, T.holdE + 1.6, T.holdE + 1.9);
+  set('aSent', { opacity: (sentK * (1 - sentOut)).toFixed(3), transform: `scale(${(sentK > 0 ? back(sentK) : 0.6).toFixed(3)})` });
+  const chip = eo(p(t, T.holdE + 0.4, T.holdE + 0.8));
+  const chipO = chip * (1 - p(t, S[5].s, S[5].s + 0.3));
+  set('aChip', { display: chipO > 0 ? 'flex' : 'none', opacity: chipO.toFixed(3), transform: `translateX(${((1 - chip) * -20).toFixed(1)}px)` });
+  $('aChipState').textContent = t >= T.play + 0.6 ? '👂 Heard' : t >= T.holdE + 1.1 ? '✓✓ Delivered' : '✓ Sent';
+
+  let hint = 'Tap a friend';
+  if (t >= T.tap + 0.1) hint = 'Hold to talk to Bestie';
+  if (rec) hint = 'Recording… let go to send';
+  if (t >= T.holdE) hint = 'Sent to Bestie';
+  if (t >= S[5].s + 0.2) hint = 'Hold to talk to Team (3)';
+  if (t >= T.channel + 0.1) hint = 'Hold to talk in # Squad';
+  $('aHint').textContent = hint;
+
+  // ── groups and channels (Phone A centred)
+  const selT = p(t, T.group, T.group + 0.2) * (1 - p(t, T.channel, T.channel + 0.2));
+  set($('aTeam').querySelector('.sel'), { opacity: selT.toFixed(3) });
+  set('aTeam', { transform: `scale(${(1 + 0.08 * Math.sin(Math.PI * p(t, T.group, T.group + 0.45))).toFixed(3)})` });
+  const selC = p(t, T.channel, T.channel + 0.2);
+  set($('aSquad').querySelector('.sel'), { opacity: selC.toFixed(3) });
+  set('aSquad', { transform: `scale(${(1 + 0.08 * Math.sin(Math.PI * p(t, T.channel, T.channel + 0.45))).toFixed(3)})` });
+  if (t >= S[5].s) finger('aFinger', t < T.channel - 0.3 ? 'aTeam' : 'aSquad', t, t < T.channel - 0.3 ? T.group : T.channel);
+
+  // ── Phone B: recording badge on Sam's tile while Sam holds
+  const rb = win(t, T.holdS + 0.3, T.holdE + 0.35, 0.15);
+  set('bRec', { opacity: rb.toFixed(3) });
+  const dots = $('bRec').querySelectorAll('b');
+  dots.forEach((el, k) => { el.style.transform = `translateY(${(-4 * Math.max(0, Math.sin(2 * Math.PI * (t * 1.8 - k * 0.2)))).toFixed(2)}px)`; el.style.opacity = (0.5 + 0.5 * Math.max(0, Math.sin(2 * Math.PI * (t * 1.8 - k * 0.2)))).toFixed(2); });
+
+  // lock screen + playing notification
+  const lockK = win(t, T.lock - 0.2, S[4].s + 0.5, 0.45);
+  set('bLock', { opacity: lockK.toFixed(3) });
+  const nIn = eo(p(t, T.play - 0.3, T.play + 0.15)), nOut = p(t, S[3].e - 0.3, S[3].e + 0.1);
+  set('bNote', { opacity: (nIn * (1 - nOut)).toFixed(3), transform: `translateY(${((1 - nIn) * -40).toFixed(1)}px)` });
+  const playing = t >= T.play && t < S[3].e;
+  $('bBars').querySelectorAll('i').forEach((el, k) => {
+    const h = playing ? 6 + 26 * Math.abs(Math.sin(t * 7.3 + k * 0.9) * Math.sin(t * 3.1 + k * 0.37)) : 6;
+    el.style.height = h.toFixed(1) + 'px';
+  });
+  const arc = (o) => (playing ? (0.35 + 0.65 * Math.max(0, Math.sin(t * 6 - o))).toFixed(2) : '0.35');
+  $('bArc1').style.opacity = arc(0); $('bArc2').style.opacity = arc(1.2);
+
+  // Quiet mode on, then a silent notification (no waves)
+  const qOn = p(t, T.quietOn, T.quietOn + 0.2);
+  set('bSwitch', { background: qOn > 0.5 ? '#ffd23f' : '#3a3d48' });
+  set('bKnob', { transform: `translateX(${(16 * eio(qOn)).toFixed(1)}px)`, background: qOn > 0.5 ? '#141414' : '#fff' });
+  $('bQuietIc').textContent = qOn > 0.5 ? '🔕' : '🔔';
+  set('bQuietPill', { borderColor: qOn > 0.5 ? 'rgba(255,210,63,.6)' : '#252833' });
+  finger('bFinger', 'bSwitch', t, T.quietOn);
+  const qn = eo(p(t, T.quietNote - 0.3, T.quietNote + 0.1)), qnOut = p(t, S[4].e - 0.2, S[4].e + 0.2);
+  set('bQNote', { opacity: (qn * (1 - qnOut)).toFixed(3), transform: `translateY(${((1 - qn) * -40).toFixed(1)}px)` });
+
+  // ── 7. facts
+  for (let i = 0; i < 3; i++) {
+    const k = eo(p(t, T.facts[i] - 0.15, T.facts[i] + 0.35));
+    set('f' + i, { opacity: k.toFixed(3), transform: `translateX(${((1 - k) * 40).toFixed(1)}px)` });
+  }
+
+  // ── 8. end card
+  const e1 = eo(p(t, S[7].s, S[7].s + 0.5));
+  set('endBtn', { transform: `scale(${(0.6 + 0.4 * (e1 > 0 ? back(e1) : 0)).toFixed(3)})`, boxShadow: `0 0 0 ${(14 + 10 * Math.abs(Math.sin(t * 2.4))).toFixed(1)}px rgba(255,210,63,.14)` });
+  const e2 = eo(p(t, T.endHold - 0.1, T.endHold + 0.4));
+  set('endTag', { opacity: e2.toFixed(3), transform: `translateY(${((1 - e2) * 20).toFixed(1)}px)` });
+  set('endUrl', { opacity: eo(p(t, T.endHold + 0.5, T.endHold + 1.0)).toFixed(3) });
+
+  // ── captions
+  let cap = null;
+  for (const l of T.lines) if (t >= l.s - 0.15 && t <= l.e + 0.35) cap = l;
+  const capEl = $('cap');
+  if (cap) {
+    if (capEl.textContent !== cap.text) capEl.textContent = cap.text;
+    capEl.style.opacity = Math.min(p(t, cap.s - 0.15, cap.s + 0.05), 1 - p(t, cap.e + 0.15, cap.e + 0.35)).toFixed(3);
+  } else capEl.style.opacity = 0;
+};
+
+// ?preview: play it in real time with a rough built-in timeline
+if (location.search.includes('preview')) {
+  const seg = [[0, 5], [5, 9], [9, 11.5], [11.5, 18.5], [18.5, 24], [24, 27.5], [27.5, 34], [34, 37.5]].map(([s, e]) => ({ s, e }));
+  setTimeline({ seg, tagline: 2, tap: 5.4, holdS: 7, holdE: 9.3, lock: 13, play: 14.5, quietOn: 20.5, quietNote: 22, group: 24.3, channel: 25.4, facts: [27.8, 30.6, 32.4], endHold: 35.5,
+    lines: [] });
+  const t0 = performance.now();
+  (function loop() { renderAt(((performance.now() - t0) / 1000) % 38); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>

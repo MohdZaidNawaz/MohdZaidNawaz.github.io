@@ -62,19 +62,15 @@
       <div class="demo reveal">
         <div class="demo-copy">
           <p class="kicker">Watch the demo</p>
-          <h2 id="demo-title">See it in 30 seconds</h2>
+          <h2 id="demo-title">See it in 36 seconds</h2>
           <p>Two phones, one hold of the button. The second phone is locked, and the voice still plays out loud.</p>
-          <p class="demo-soon">The demo video is on its way. Until then, the steps below show everything.</p>
+          <p>Captions are built in, so it works with the sound off.</p>
         </div>
         <div class="demo-frame">
-          <!-- Plain video, no YouTube, no trackers. Add assets/demo.mp4 (see README). -->
-          <video id="demo-video" controls playsinline preload="metadata" poster="/assets/demo-poster.svg" aria-label="Walkie demo video">
+          <!-- Plain video, no YouTube, no trackers. Rendered by tools/demo (see README). No autoplay. -->
+          <video id="demo-video" controls playsinline preload="metadata" poster="/assets/demo-poster.jpg" width="1080" height="1080" aria-label="Walkie demo video, 36 seconds, with captions">
             <source src="/assets/demo.mp4" type="video/mp4">
           </video>
-          <div class="demo-placeholder" aria-hidden="true">
-            <span class="demo-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#141414"/></svg></span>
-            <span>Demo coming soon</span>
-          </div>
         </div>
       </div>
     </div>

@@ -23,16 +23,44 @@ Keep each file under about 300 KB (PNG or WebP).
 
 "Get the app" asks people to email walkie-help@googlegroups.com. No APK link is published on the site on purpose.
 
-## The demo video (guide page)
+## The demo video
 
-`guide.html` has a "Watch the demo" spot with a plain `<video>` tag (no YouTube, no embeds, no trackers). Until a video exists it shows a "Demo coming soon" card (`site.js` notices the missing file).
+`assets/demo.mp4` (1080×1080, 30 fps, H.264 + AAC, about 36 s, about 1.3 MB) and its poster `assets/demo-poster.jpg` are shown in the guide's "Watch the demo" section and under "How it works" on the home page. Plain `<video>` tags: no YouTube, no embeds, no trackers, no autoplay. Captions are burned into the picture, so it works muted.
 
-To add it:
+It is an animation, not a screen recording: generic names only (Sam, Bestie, Mom, Team, # Squad), no real accounts. Everything that makes it lives in `tools/demo/`:
 
-1. Record the screen on two phones (test accounts only: no real names, photos or numbers). Keep it short (20–40 s), portrait.
-2. Export as **MP4 (H.264 video, AAC audio)**, 720×1280 or 1080×1920, ideally **under 10 MB** (GitHub Pages serves every byte to every visitor; files over 100 MB are rejected by GitHub).
-   With ffmpeg: `ffmpeg -i input.mov -vf "scale=720:-2" -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 96k -movflags +faststart assets/demo.mp4`
-3. Save it as **`assets/demo.mp4`**. That's all the page needs.
-4. Optional: replace the poster (the still image shown before playing). Either overwrite `assets/demo-poster.svg`, or add `assets/demo-poster.jpg` (720×1280, under 150 KB) and change `poster="/assets/demo-poster.svg"` in `guide.html` to the `.jpg`.
-   With ffmpeg: `ffmpeg -ss 2 -i assets/demo.mp4 -frames:v 1 -q:v 4 assets/demo-poster.jpg`
-5. Commit and push. Check https://mohdzaidnawaz.github.io/guide.html#demo: the video plays inline, and the "coming soon" card is gone.
+- `narration.json`: the 8 narration lines, the Windows voice and its speed.
+- `tts.ps1`: makes `out/voice/line1.wav … line8.wav` with Windows' built-in offline text-to-speech (System.Speech; installed voices here: Microsoft Zira Desktop / David Desktop). No online service, no keys.
+- `demo.html`: the animation. Every frame is a pure function of the time, so the render is exact. Open it in a browser with `?preview` to watch it play live (rough timing).
+- `render.mjs`: finds the phrases in each voice line (ffmpeg silence detection), shortens long pauses, times the scenes to the voice, mixes in the app's own sounds (`sfx/walkie_start.wav` when the button goes down, `sfx/walkie_roger.wav` on send), renders every frame in headless Microsoft Edge (playwright-core, uses the Edge already on Windows) and encodes with ffmpeg (`ffmpeg-static`, `-preset veryfast`, `+faststart`). The poster is the logo frame.
+
+### Re-render it
+
+```
+cd tools/demo
+npm install            # once; node_modules/ and out/ are git-ignored
+npm run build          # voice + video  (or: npm run voice, then npm run render)
+node render.mjs --stills   # optional: key frames to out/stills/ for a quick look
+```
+
+Then commit `assets/demo.mp4` and `assets/demo-poster.jpg`. If the length changes a lot, update "36 seconds" in `guide.html` and `index.html`.
+
+### Narration (re-record it in your own voice)
+
+1. "This is Walkie. A walkie-talkie for you and your friends."
+2. "Tap a friend… then hold the yellow button and talk."
+3. "Let go, and it's sent."
+4. "On their side, the phone is locked… and your voice plays out loud. Instantly."
+5. "Busy? Turn on Quiet mode, and messages wait silently."
+6. "Make groups and channels for your whole squad."
+7. "Clips disappear after 24 hours. No ads. No tracking."
+8. "Walkie. Hold to talk."
+
+To use your own voice: record each line as a separate file named `line1.wav` … `line8.wav` (any sample rate, mono or stereo; a quiet room; leave a short pause where the line has a comma or "…", because the scenes are timed to those pauses: line 2 "then hold", line 4 "the phone is locked" / "and your voice plays", line 5 "Turn on Quiet mode" / "and messages wait", line 7's three sentences, line 8 "Hold to talk"). Put them in one folder (not in git), then:
+
+```
+cd tools/demo
+node render.mjs --voice="C:/path/to/my-voice"            # add --noise=-35 if there is background hiss
+```
+
+The pictures re-time themselves to your recording. To change the words, edit `narration.json` (captions come from there) and re-record.

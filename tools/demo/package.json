@@ -1,0 +1,15 @@
+{
+  "name": "walkie-demo-video",
+  "private": true,
+  "description": "Renders assets/demo.mp4 and assets/demo-poster.jpg for the website (see README).",
+  "type": "module",
+  "scripts": {
+    "voice": "powershell -NoProfile -ExecutionPolicy Bypass -File tts.ps1",
+    "render": "node render.mjs",
+    "build": "npm run voice && npm run render"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "playwright-core": "^1.50.0"
+  }
+}

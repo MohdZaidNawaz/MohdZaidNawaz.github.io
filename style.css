@@ -342,23 +342,16 @@ main.guide > section.guide-sec.alt { background: var(--bg-2); border-top: 1px so
 
 /* Demo video (plain <video>, no third-party player) */
 .demo {
-  display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: center;
+  display: grid; grid-template-columns: 1fr minmax(0, 480px); gap: 40px; align-items: center;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 36px;
 }
 .demo h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 900; letter-spacing: -0.03em; }
 .demo p { color: var(--muted); margin-top: 12px; }
-.demo-soon { display: none; font-size: 15px; }
-.demo-frame { position: relative; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: #050507; box-shadow: 0 0 0 2px #2b2e37, 0 30px 60px -20px rgba(0,0,0,.8); }
-.demo-frame video { width: 100%; height: 100%; object-fit: cover; display: block; background: #050507; }
-.demo-placeholder {
-  position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  color: var(--muted); font-weight: 700; background: radial-gradient(260px 200px at 50% 40%, rgba(255,210,63,.16), transparent 70%), #0e0f13;
-}
-.demo-play { width: 76px; height: 76px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; animation: talk-pulse 2.4s var(--ease) infinite; }
-.demo-play svg { width: 30px; height: 30px; margin-left: 4px; }
-.demo.no-video .demo-placeholder { display: flex; }
-.demo.no-video video { visibility: hidden; }
-.demo.no-video .demo-soon { display: block; }
+/* The video is square (1080x1080) with captions burned in. */
+.demo-frame { position: relative; aspect-ratio: 1 / 1; border-radius: 24px; overflow: hidden; background: #0b0c10; box-shadow: 0 0 0 2px #2b2e37, 0 30px 60px -20px rgba(0,0,0,.8); }
+.demo-frame video { width: 100%; height: 100%; object-fit: contain; display: block; background: #0b0c10; }
+.how-demo { margin: 48px auto 0; max-width: 620px; }
+.how-demo figcaption { margin-top: 14px; text-align: center; color: var(--muted); font-size: 15px; }
 
 /* CSS illustrations (decorative; aria-hidden) */
 .il {
@@ -459,7 +452,7 @@ main.guide > section.guide-sec.alt { background: var(--bg-2); border-top: 1px so
   .guide-row, .demo { grid-template-columns: 1fr; gap: 32px; }
   .guide-row.rev { grid-template-columns: 1fr; }
   .guide-row.rev .guide-text { order: 0; }
-  .demo-frame { max-width: 320px; margin: 0 auto; width: 100%; }
+  .demo .demo-frame { max-width: 520px; margin: 0 auto; width: 100%; }
   main.guide > section.guide-sec { padding: 56px 0; }
 }
 @media (max-width: 560px) {
