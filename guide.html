@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to use Walkie – Guide</title>
+<meta name="description" content="Install Walkie, set it up, add friends, talk and listen, groups and channels, Quiet mode, updates, deleting your account, and fixes for common problems.">
+<meta name="theme-color" content="#0b0c10">
+<link rel="canonical" href="https://mohdzaidnawaz.github.io/guide.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Walkie">
+<meta property="og:title" content="How to use Walkie">
+<meta property="og:description" content="Install, set up, add friends, talk, listen, and fix common problems.">
+<meta property="og:url" content="https://mohdzaidnawaz.github.io/guide.html">
+<meta property="og:image" content="https://mohdzaidnawaz.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Walkie home">Walkie<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="/#features">Features</a>
+      <a class="hide-sm" href="/guide.html" aria-current="page">Guide</a>
+      <a class="hide-sm" href="/#faq">FAQ</a>
+      <a class="btn btn-primary" href="/#get">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="guide">
+  <section class="guide-hero" aria-labelledby="guide-title">
+    <div class="wrap">
+      <p class="kicker">Guide</p>
+      <h1 id="guide-title">How to use Walkie</h1>
+      <p class="lead">Everything in one page: from installing the app to fixing a phone that stays silent. Each part takes a minute.</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#demo">Demo</a>
+        <a href="#install">Install</a>
+        <a href="#setup">Sign up</a>
+        <a href="#friends">Add friends</a>
+        <a href="#talk">Talk</a>
+        <a href="#listen">Listen</a>
+        <a href="#groups">Groups &amp; channels</a>
+        <a href="#quiet">Quiet, mute, block</a>
+        <a href="#updates">Updates</a>
+        <a href="#delete">Delete account</a>
+        <a href="#help">Troubleshooting</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="demo" class="guide-sec" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div class="demo reveal">
+        <div class="demo-copy">
+          <p class="kicker">Watch the demo</p>
+          <h2 id="demo-title">See it in 30 seconds</h2>
+          <p>Two phones, one hold of the button. The second phone is locked, and the voice still plays out loud.</p>
+          <p class="demo-soon">The demo video is on its way. Until then, the steps below show everything.</p>
+        </div>
+        <div class="demo-frame">
+          <!-- Plain video, no YouTube, no trackers. Add assets/demo.mp4 (see README). -->
+          <video id="demo-video" controls playsinline preload="metadata" poster="/assets/demo-poster.svg" aria-label="Walkie demo video">
+            <source src="/assets/demo.mp4" type="video/mp4">
+          </video>
+          <div class="demo-placeholder" aria-hidden="true">
+            <span class="demo-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#141414"/></svg></span>
+            <span>Demo coming soon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Install -->
+  <section id="install" class="guide-sec alt" aria-labelledby="install-title">
+    <div class="wrap guide-row">
+      <div class="guide-text reveal">
+        <p class="kicker">Step 1</p>
+        <h2 id="install-title">Install</h2>
+        <ol class="checklist">
+          <li><div><strong>Open the install link on your phone</strong><span>Walkie is Android-only for now. Ask us for a link, open it, download, and tap Install.</span></div></li>
+          <li><div><strong>Allow the install if Android asks</strong><span>Settings → Apps → your browser → Install unknown apps → Allow.</span></div></li>
+          <li><div><strong>Set battery to Unrestricted</strong><span>Settings → Apps → Walkie → Battery → Unrestricted. This is what lets voices play while your phone is locked.</span></div></li>
+        </ol>
+        <details class="tips">
+          <summary>Extra battery steps for your phone brand</summary>
+          <ul>
+            <li><strong>Samsung:</strong> Settings → Battery → Background usage limits. Make sure Walkie is not in "Sleeping apps" or "Deep sleeping apps", and add it to "Never sleeping apps".</li>
+            <li><strong>Xiaomi / Redmi / POCO:</strong> App info → Battery saver → No restrictions, and turn on Autostart (Settings → Apps → Permissions → Autostart).</li>
+            <li><strong>OnePlus:</strong> App info → Battery → Battery optimisation → Don't optimise, and allow background activity.</li>
+            <li><strong>Vivo / Oppo / Realme:</strong> App info → Battery → allow background activity, and turn on Auto-launch (Settings → Apps → Auto-launch).</li>
+          </ul>
+        </details>
+      </div>
+      <div class="il il-battery reveal d1" aria-hidden="true">
+        <div class="il-batt"><span class="il-batt-fill"></span></div>
+        <span class="il-chip">Unrestricted <b>✓</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Sign up and set up -->
+  <section id="setup" class="guide-sec" aria-labelledby="setup-title">
+    <div class="wrap guide-row rev">
+      <div class="guide-text reveal">
+        <p class="kicker">Step 2</p>
+        <h2 id="setup-title">Sign up and set up</h2>
+        <ol class="checklist">
+          <li><div><strong>Swipe through the intro</strong><span>Five quick slides, or tap Skip.</span></div></li>
+          <li><div><strong>Sign in</strong><span>With Google, or with a code we email you.</span></div></li>
+          <li><div><strong>Your name and username</strong><span>Friends add you with your username. Walkie checks it's free while you type and suggests a few.</span></div></li>
+          <li><div><strong>Photo, then a quick question</strong><span>Take or pick a photo (or a colour), and tell us how you heard about Walkie.</span></div></li>
+          <li><div><strong>Allow the microphone and notifications</strong><span>The microphone is used only while you hold the button. Notifications let voices reach you when Walkie is closed.</span></div></li>
+        </ol>
+      </div>
+      <div class="il il-setup reveal d1" aria-hidden="true">
+        <span class="il-step">Step 2 of 5</span>
+        <span class="il-bar"><span></span></span>
+        <span class="il-field">@<i>zaid_</i><em class="il-caret"></em></span>
+        <span class="il-ok">✓ available</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Add friends -->
+  <section id="friends" class="guide-sec alt" aria-labelledby="friends-title">
+    <div class="wrap guide-row">
+      <div class="guide-text reveal">
+        <p class="kicker">Step 3</p>
+        <h2 id="friends-title">Add friends</h2>
+        <ol class="checklist">
+          <li><div><strong>By username</strong><span>Tap ＋ Friends, type their username under "Add by username" and tap Add. They accept it on their phone.</span></div></li>
+          <li><div><strong>By QR code</strong><span>On the Friends screen, one person taps My QR, the other taps 📷 Scan QR. Done, no typing.</span></div></li>
+          <li><div><strong>With an invite link</strong><span>Tap Share an invite link and send it in any chat. Each link works once and lasts 7 days.</span></div></li>
+        </ol>
+      </div>
+      <div class="il il-qr reveal d1" aria-hidden="true">
+        <div class="il-qr-code">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <i class="il-scan"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Talk -->
+  <section id="talk" class="guide-sec" aria-labelledby="talk-title">
+    <div class="wrap guide-row rev">
+      <div class="guide-text reveal">
+        <p class="kicker">Step 4</p>
+        <h2 id="talk-title">Talk</h2>
+        <ol class="checklist">
+          <li><div><strong>Pick who hears you</strong><span>Tap one or more friends, a group, or "Select everyone".</span></div></li>
+          <li><div><strong>Hold the yellow button and speak</strong><span>Up to 30 seconds. Let go to send.</span></div></li>
+          <li><div><strong>Changed your mind? Slide left</strong><span>Slide your finger left while holding: release to cancel, nothing is sent.</span></div></li>
+          <li><div><strong>Long message? Slide up to lock</strong><span>It keeps recording without your finger. Tap Send when you're done.</span></div></li>
+        </ol>
+        <p class="tip">Reply fast: press and hold a message in Recent, talk, and let go.</p>
+      </div>
+      <div class="il il-talk reveal d1" aria-hidden="true">
+        <span class="il-hint il-hint-up">🔒 slide up to lock</span>
+        <span class="il-hint il-hint-left">✕ slide left to cancel</span>
+        <span class="il-ring"></span><span class="il-ring r2"></span>
+        <span class="il-btn"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#141414"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Listen -->
+  <section id="listen" class="guide-sec alt" aria-labelledby="listen-title">
+    <div class="wrap guide-row">
+      <div class="guide-text reveal">
+        <p class="kicker">Step 5</p>
+        <h2 id="listen-title">Listen</h2>
+        <ol class="checklist">
+          <li><div><strong>It just plays</strong><span>A friend's voice plays out loud right away, even when your phone is locked or Walkie is closed.</span></div></li>
+          <li><div><strong>Replay or skip</strong><span>Use ⏮ / ⏭ on the playing bar or in the notification.</span></div></li>
+          <li><div><strong>Faster</strong><span>Tap 1× on the playing bar for 1.5× or 2×.</span></div></li>
+          <li><div><strong>Private? Hold it to your ear</strong><span>It switches to the earpiece (not with headphones connected).</span></div></li>
+          <li><div><strong>Missed one?</strong><span>Tap it in Recent. Messages stay for 24 hours; star ☆ one to keep it.</span></div></li>
+        </ol>
+      </div>
+      <div class="il il-lock reveal d1" aria-hidden="true">
+        <div class="il-phone">
+          <span class="il-time">9:41</span>
+          <div class="il-notif">
+            <span class="il-av" style="background:#5b8def">A</span>
+            <span class="il-notif-t">Ani is talking…</span>
+            <span class="il-eq"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <span class="il-ctrl">⏮ ⏸ ⏭</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Groups and channels -->
+  <section id="groups" class="guide-sec" aria-labelledby="groups-title">
+    <div class="wrap guide-row rev">
+      <div class="guide-text reveal">
+        <p class="kicker">Together</p>
+        <h2 id="groups-title">Groups and channels</h2>
+        <ol class="checklist">
+          <li><div><strong>Groups are shortcuts</strong><span>Tap ＋ New group, pick friends. Tapping the group selects all of them.</span></div></li>
+          <li><div><strong>Channels are rooms</strong><span>Tap # New channel and invite up to 10 friends. Everyone in it hears everyone, even people who aren't friends with each other.</span></div></li>
+          <li><div><strong>Leave any time</strong><span>Open the channel → ⋯ → Leave. If the owner leaves, the longest member takes over.</span></div></li>
+        </ol>
+      </div>
+      <div class="il il-groups reveal d1" aria-hidden="true">
+        <div class="il-stack">
+          <span class="il-av" style="background:#5b8def">A</span><span class="il-av" style="background:#ff6b6b">S</span><span class="il-av" style="background:#b983ff">M</span><span class="il-av" style="background:#3ddc84">D</span>
+        </div>
+        <span class="il-label">Family · 👥 4</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Quiet, mute, block -->
+  <section id="quiet" class="guide-sec alt" aria-labelledby="quiet-title">
+    <div class="wrap guide-row">
+      <div class="guide-text reveal">
+        <p class="kicker">Your rules</p>
+        <h2 id="quiet-title">Quiet, mute, block</h2>
+        <ol class="checklist">
+          <li><div><strong>Quiet mode</strong><span>Tap 🔊 Live on the home screen (or the "Walkie Quiet" tile in your quick settings). Messages arrive silently and play only when you tap them.</span></div></li>
+          <li><div><strong>Quiet hours and status</strong><span>Settings → Quiet hours for a schedule. A status like Busy or Driving does the same.</span></div></li>
+          <li><div><strong>Mute a friend</strong><span>Long-press their tile → Mute. Their messages wait quietly in Recent.</span></div></li>
+          <li><div><strong>Block or report</strong><span>Long-press → Block or Report. Unblock later in Settings → Blocked people.</span></div></li>
+        </ol>
+      </div>
+      <div class="il il-quiet reveal d1" aria-hidden="true">
+        <div class="il-row"><span class="il-ic">🌙</span><span>Quiet mode</span><span class="il-switch"><i></i></span></div>
+        <div class="il-row"><span class="il-ic">🔇</span><span>Mute Sam</span><span class="il-badge">🔇</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Updates -->
+  <section id="updates" class="guide-sec" aria-labelledby="updates-title">
+    <div class="wrap guide-row rev">
+      <div class="guide-text reveal">
+        <p class="kicker">Always fresh</p>
+        <h2 id="updates-title">Updates</h2>
+        <ol class="checklist">
+          <li><div><strong>Small updates install themselves</strong><span>Walkie downloads them in the background. When you see "⬆ Update ready – restart", tap it, or just open the app later.</span></div></li>
+          <li><div><strong>Bigger updates</strong><span>A banner says "New version available". Tap Get it and install it like the first time. Your account and friends stay.</span></div></li>
+        </ol>
+      </div>
+      <div class="il il-update reveal d1" aria-hidden="true">
+        <svg class="il-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span class="il-chip">⬆ Update ready – restart</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Delete account -->
+  <section id="delete" class="guide-sec alt" aria-labelledby="delete-title">
+    <div class="wrap guide-row">
+      <div class="guide-text reveal">
+        <p class="kicker">Your data</p>
+        <h2 id="delete-title">Delete your account</h2>
+        <ol class="checklist">
+          <li><div><strong>Settings → Delete account</strong><span>Confirm, and your profile, friends, messages, clips and photo are removed right away.</span></div></li>
+          <li><div><strong>Can't open the app?</strong><span>See <a href="/delete-account.html">Delete your account</a> or email <a href="mailto:walkie-help@googlegroups.com">walkie-help@googlegroups.com</a> from the address you signed in with.</span></div></li>
+        </ol>
+      </div>
+      <div class="il il-trash reveal d1" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="il-lid"><path d="M3 6h18"/><path d="M9 6V4h6v2"/></g><path d="M5 6l1 14h12l1-14"/><path d="M10 11v6M14 11v6"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Troubleshooting -->
+  <section id="help" class="guide-sec" aria-labelledby="help-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="kicker">Troubleshooting</p>
+        <h2 id="help-title">Something not working?</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>No sound when my phone is locked</summary>
+          <div class="answer">
+            <p>1. Battery: Settings → Apps → Walkie → Battery → <strong>Unrestricted</strong> (see the <a href="#install">brand tips</a>).</p>
+            <p>2. Make sure Quiet mode is off (the home screen says 🔊 Live), you have no Busy/Driving status, and you're not in quiet hours.</p>
+            <p>3. Check the media volume, and that you haven't muted that friend.</p>
+            <p>4. Don't "Force stop" Walkie or swipe it away on phones that kill closed apps. Settings → Always listening (Android) helps on strict phones.</p>
+          </div>
+        </details>
+        <details>
+          <summary>My friend isn't receiving my messages</summary>
+          <div class="answer">
+            <p>Check that you're friends (they appear on your home screen) and that they allowed notifications. A clip that couldn't go out shows "🕓 Waiting to send" in Recent and is sent automatically when you're back online.</p>
+            <p>If they have Quiet mode on, or muted you, your message waits silently on their phone.</p>
+          </div>
+        </details>
+        <details>
+          <summary>I can't sign in</summary>
+          <div class="answer">
+            <p><strong>Google:</strong> during the test, your Gmail address has to be on our list: email us and we'll add it. "Access blocked" means it isn't yet.</p>
+            <p><strong>Email code:</strong> check spam, wait a minute before asking for a new code (only a few codes can be sent per hour), and use the newest code.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Recording doesn't start</summary>
+          <div class="answer">
+            <p>Allow the microphone: Settings → Apps → Walkie → Permissions → Microphone → Allow. Also make sure you picked at least one friend.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Still stuck?</summary>
+          <div class="answer">
+            <p>Email <a href="mailto:walkie-help@googlegroups.com">walkie-help@googlegroups.com</a> with your phone model and what you tried. You can also replay the intro and the tour in Settings → Help and tutorial.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/">Walkie<span>.</span></a>
+      <p class="tag">Hold to talk. They hear it instantly.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/guide.html">How to use</a></li>
+      <li><a href="/privacy.html">Privacy policy</a></li>
+      <li><a href="/terms.html">Terms of use</a></li>
+      <li><a href="/delete-account.html">Delete account</a></li>
+      <li><a href="mailto:walkie-help@googlegroups.com">Contact</a></li>
+    </ul>
+    <p class="copy">© 2026 Walkie · <a href="mailto:walkie-help@googlegroups.com">walkie-help@googlegroups.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

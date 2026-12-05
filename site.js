@@ -7,6 +7,18 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Guide: the demo video is optional. Until assets/demo.mp4 exists, show a "coming soon" card.
+  var demo = document.querySelector('.demo');
+  var video = document.getElementById('demo-video');
+  if (demo && video) {
+    var none = function () { demo.classList.add('no-video'); };
+    var source = video.querySelector('source');
+    if (source) source.addEventListener('error', none);
+    video.addEventListener('error', none);
+    video.addEventListener('loadedmetadata', function () { demo.classList.remove('no-video'); });
+    if (video.networkState === 3 /* NETWORK_NO_SOURCE */) none();
+  }
+
   // Fade sections in as they scroll into view (CSS turns this off for reduced motion).
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) {
