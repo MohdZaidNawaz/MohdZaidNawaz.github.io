@@ -30,7 +30,7 @@ Keep each file under about 300 KB (PNG or WebP).
 It is an animation, not a screen recording: generic names only (Sam, Bestie, Mom, Team, # Squad), no real accounts. Everything that makes it lives in `tools/demo/`:
 
 - `narration.json`: the 8 narration lines, the Windows voice and its speed.
-- `tts.ps1`: makes `out/voice/line1.wav … line8.wav` with Windows' built-in offline text-to-speech (System.Speech; installed voices here: Microsoft Zira Desktop / David Desktop). No online service, no keys.
+- `tts.ps1`: makes `out/voice/line1.wav … line8.wav` with Windows' built-in offline text-to-speech (System.Speech; installed voices here: Microsoft David Desktop (used) / Zira Desktop). No online service, no keys.
 - `demo.html`: the animation. Every frame is a pure function of the time, so the render is exact. Open it in a browser with `?preview` to watch it play live (rough timing).
 - `render.mjs`: finds the phrases in each voice line (ffmpeg silence detection), shortens long pauses, times the scenes to the voice, mixes in the app's own sounds (`sfx/walkie_start.wav` when the button goes down, `sfx/walkie_roger.wav` on send), renders every frame in headless Microsoft Edge (playwright-core, uses the Edge already on Windows) and encodes with ffmpeg (`ffmpeg-static`, `-preset veryfast`, `+faststart`). The poster is the logo frame.
 
