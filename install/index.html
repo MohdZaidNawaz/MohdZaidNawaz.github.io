@@ -90,7 +90,9 @@
 fetch('/app/latest.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
   if (!v || !/^https:\/\//.test(v.apk || '')) return;
   document.getElementById('apk').href = v.apk;
-  document.getElementById('version').textContent = 'Version ' + v.versionCode + (v.notes ? ' · ' + v.notes : '');
+  // build = the APK's own number (it can be newer than versionCode, which only drives the app's update banner).
+  var number = Number.isInteger(v.build) ? v.build : v.versionCode;
+  document.getElementById('version').textContent = (Number.isInteger(v.build) ? 'Build ' : 'Version ') + number + (v.notes ? ' · ' + v.notes : '');
   document.getElementById('ready').hidden = false;
   document.getElementById('ask').hidden = true;
 }).catch(function () {});
