@@ -35,6 +35,15 @@
       <a class="hide-sm" href="/guide.html">Guide</a>
       <a class="hide-sm" href="#faq">FAQ</a>
       <a class="btn btn-primary" href="#get">Get the app</a>
+      <details class="menu">
+        <summary aria-label="Menu"><span></span><span></span></summary>
+        <div class="menu-list">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="/guide.html">Guide</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </details>
     </nav>
   </div>
 </header>
@@ -50,41 +59,46 @@
           <a class="btn btn-primary" href="#get">Get the app</a>
           <a class="btn btn-ghost" href="/guide.html">See how it works</a>
         </div>
-        <p class="note">Android · Free · No ads</p>
+        <p class="note">Android · Free · No ads · iPhone later</p>
       </div>
 
       <div class="phone-stage">
-        <div class="phone" role="img" aria-label="Walkie's home screen: a grid of friends with coloured avatars and a big yellow talk button at the bottom.">
-          <div class="screen" aria-hidden="true">
-            <div class="m-top"><span class="m-logo">Walkie<span>.</span></span><span class="m-gear"></span></div>
-            <div class="m-pills"><span class="m-pill"></span><span class="m-pill"></span><span class="m-pill"></span></div>
-            <div class="m-grid">
-              <div class="m-tile sel"><span class="m-av" style="background:#5b8def">M</span><span class="m-name">Mom</span><span class="m-online"></span></div>
-              <div class="m-tile"><span class="m-av" style="background:#ff6b6b">B</span><span class="m-name">Bestie</span><span class="m-badge">2</span></div>
-              <div class="m-tile sel"><span class="m-av" style="background:#b57bff">T</span><span class="m-name">Team</span></div>
-              <div class="m-tile"><span class="m-av" style="background:#ff8fb1">C</span><span class="m-name">Coach</span><span class="m-online"></span></div>
-              <div class="m-tile"><span class="m-av" style="background:#2ec4a6">G</span><span class="m-name">Gym crew</span></div>
-              <div class="m-tile"><span class="m-av ring">+</span><span class="m-name">New group</span></div>
-              <div class="m-tile"><span class="m-av" style="background:#f2994a">R</span><span class="m-name">Roomie</span></div>
-              <div class="m-tile"><span class="m-av" style="background:#4fb3ff">D</span><span class="m-name">Dad</span></div>
-              <div class="m-tile"><span class="m-av ring">#</span><span class="m-name">New channel</span></div>
+        <div class="phone" id="phone">
+          <div class="screen">
+            <div aria-hidden="true">
+              <div class="m-top"><span class="m-logo">Walkie<span>.</span></span><span class="m-gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></span></div>
+              <div class="m-pills"><span class="m-pill">Live</span><span class="m-pill">+ Status</span><span class="m-pill">+ Friends</span></div>
+              <div class="m-grid">
+                <div class="m-tile sel"><span class="m-av" style="background:#5b8def">M</span><span class="m-name">Mom</span><span class="m-online"></span></div>
+                <div class="m-tile"><span class="m-av" style="background:#ff6b6b">B</span><span class="m-name">Bestie</span><span class="m-badge">2</span></div>
+                <div class="m-tile sel"><span class="m-av" style="background:#b57bff">T</span><span class="m-name">Team</span></div>
+                <div class="m-tile"><span class="m-av" style="background:#ff8fb1">C</span><span class="m-name">Coach</span><span class="m-online"></span></div>
+                <div class="m-tile"><span class="m-av" style="background:#2ec4a6">G</span><span class="m-name">Gym crew</span></div>
+                <div class="m-tile"><span class="m-av ring">+</span><span class="m-name">New group</span></div>
+                <div class="m-tile"><span class="m-av" style="background:#f2994a">R</span><span class="m-name">Roomie</span></div>
+                <div class="m-tile"><span class="m-av" style="background:#4fb3ff">D</span><span class="m-name">Dad</span></div>
+                <div class="m-tile"><span class="m-av ring">#</span><span class="m-name">New channel</span></div>
+              </div>
+              <div class="m-recent">
+                <span class="m-chip"><i style="background:#ff6b6b">B</i><span>Bestie · 4s<small>2m ago</small></span></span>
+                <span class="m-chip"><i style="background:#5b8def">M</i><span>You → Mom · 3s<small>Heard</small></span></span>
+              </div>
             </div>
-            <div class="m-recent"><span class="m-chip"></span><span class="m-chip"></span><span class="m-chip"></span></div>
             <div class="m-talk">
-              <span class="m-hint">Hold to talk to Mom and Team</span>
-              <span class="m-btn">
+              <span class="m-hint" id="try-hint" role="status">Hold to talk to Mom and Team</span>
+              <button type="button" class="m-btn" id="try-btn" aria-label="Try it: press and hold, then let go">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#141414"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-              </span>
+              </button>
             </div>
           </div>
         </div>
         <div class="float-card float-a" aria-hidden="true">
-          <span class="ic" style="background:rgba(255,77,94,.16)">🔊</span>
+          <span class="ic ic-live"><i></i><i></i><i></i><i></i></span>
           <span>Bestie is talking…<small>Phone locked</small></span>
         </div>
-        <div class="float-card float-b" aria-hidden="true">
-          <span class="ic" style="background:rgba(255,210,63,.14)">👂</span>
-          <span>Heard<small>just now</small></span>
+        <div class="float-card float-b" id="heard-card" aria-hidden="true">
+          <span class="ic ic-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12.5l4.5 4.5L16 8M11 16l1 1L21.5 8"/></svg></span>
+          <span>Mom heard it<small>just now</small></span>
         </div>
       </div>
     </div>

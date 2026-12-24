@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install Walkie</title>
+<meta name="description" content="Install Walkie on your Android phone. This page always has the current version.">
+<!-- Not listed in search engines and not linked from the home page: for people who were sent the link. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Walkie">
+<meta property="og:title" content="Install Walkie">
+<meta property="og:description" content="Hold to talk. They hear it instantly. For Android.">
+<meta property="og:url" content="https://mohdzaidnawaz.github.io/install/">
+<meta property="og:image" content="https://mohdzaidnawaz.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Walkie home">Walkie<span>.</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/guide.html">Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="install">
+  <h1>Install Walkie</h1>
+  <p class="lead">For Android phones. It takes about two minutes.</p>
+
+  <div class="panel highlight">
+    <!-- Shown when app/latest.json has an "apk" address. -->
+    <div id="ready" hidden>
+      <h2>Download</h2>
+      <p>Open this page on your Android phone, then tap the button.</p>
+      <a class="btn btn-primary" id="apk" href="#">Download Walkie</a>
+      <p class="meta" id="version"></p>
+    </div>
+    <!-- Shown otherwise, and without JavaScript. -->
+    <div id="ask">
+      <h2>Ask for the download</h2>
+      <p>The download isn't on this page right now. Email us and we'll send it to you.</p>
+      <a class="btn btn-primary" href="mailto:walkie-help@googlegroups.com?subject=Walkie%20install%20link">Email for an install link</a>
+      <p class="meta">walkie-help@googlegroups.com</p>
+    </div>
+  </div>
+
+  <div class="panel" id="invite" hidden>
+    <h2>Then add your friend</h2>
+    <p>After you've signed in, open your invite link again. Or go to Friends → "Have an invite code" and paste this:</p>
+    <div class="code-row"><code id="code"></code><button type="button" id="copy">Copy</button></div>
+  </div>
+
+  <div class="panel">
+    <h2>Steps</h2>
+    <ol class="checklist">
+      <li><div><strong>Download and open the file</strong><span>If Android asks, allow installs from your browser: Settings → Apps → your browser → Install unknown apps → Allow.</span></div></li>
+      <li><div><strong>Sign in</strong><span>With Google, or a code sent to your email. Then pick a username.</span></div></li>
+      <li><div><strong>Allow the microphone and notifications</strong><span>The microphone is used only while you hold the button.</span></div></li>
+      <li><div><strong>Set battery to Unrestricted</strong><span>Settings → Apps → Walkie → Battery → Unrestricted. Without this, voices may not play while your phone is locked.</span></div></li>
+    </ol>
+    <p class="tip">Samsung, Xiaomi, OnePlus, Vivo and Oppo phones need one more setting: see the <a href="/guide.html#install">guide</a>.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <a class="logo" href="/">Walkie<span>.</span></a>
+      <p class="tag">Hold to talk. They hear it instantly.</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="/guide.html">How to use</a></li>
+      <li><a href="/privacy.html">Privacy policy</a></li>
+      <li><a href="/terms.html">Terms of use</a></li>
+      <li><a href="mailto:walkie-help@googlegroups.com">Contact</a></li>
+    </ul>
+  </div>
+</footer>
+<script>
+// The download address lives in one place: app/latest.json → "apk". Nothing here needs editing for a new build.
+fetch('/app/latest.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+  if (!v || !/^https:\/\//.test(v.apk || '')) return;
+  document.getElementById('apk').href = v.apk;
+  document.getElementById('version').textContent = 'Version ' + v.versionCode + (v.notes ? ' · ' + v.notes : '');
+  document.getElementById('ready').hidden = false;
+  document.getElementById('ask').hidden = true;
+}).catch(function () {});
+// Coming from an invite page: keep the code at hand for after the install.
+var m = location.hash.match(/^#invite=([0-9a-f]{24})$/i);
+if (m) {
+  document.getElementById('code').textContent = m[1].toLowerCase();
+  document.getElementById('invite').hidden = false;
+  document.getElementById('copy').addEventListener('click', function () {
+    var b = this;
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(m[1].toLowerCase()).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 2000); });
+  });
+}
+</script>
+</body>
+</html>

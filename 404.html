@@ -1,23 +1,74 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Walkie invite</title>
+<title>Walkie</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- 404.html and invite/index.html are the same file. /invite/<code> shows the invite, any other address "not found". -->
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0E0F13;color:#F4F4F6;font-family:system-ui,sans-serif;text-align:center}
-main{max-width:340px;padding:24px}h1{margin:0 0 8px}p{color:#8B8F9C}
-a.b{display:block;margin:12px 0;padding:14px;border-radius:14px;text-decoration:none;font-weight:700}
-.p{background:#FFD23F;color:#141414}.s{background:#1A1C23;color:#F4F4F6}
-code{background:#1A1C23;padding:4px 8px;border-radius:8px;word-break:break-all}
-</style></head><body><main>
-<h1>Walkie</h1>
-<p>You were invited to talk on Walkie.</p>
-<a class="b p" id="open" href="#">Open in Walkie</a>
-<a class="b s" id="install" href="https://expo.dev/accounts/madex010/projects/walkie/builds/9d128ed2-cb6e-4a2d-ba04-9a89288675a7">Install Walkie (Android)</a>
-<p>Or paste this code in the app (Friends, "Have an invite code"):<br><code id="code"></code></p>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(520px 360px at 50% 12%,rgba(255,210,63,.16),transparent 70%) #0b0c10;color:#f4f4f6;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+main{width:100%;max-width:400px}[hidden]{display:none!important}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.04em;color:#f4f4f6;text-decoration:none}.logo span{color:#ffd23f}
+.mic{width:96px;height:96px;margin:32px auto 34px;border-radius:50%;background:#ffd23f;display:grid;place-items:center;box-shadow:0 0 0 14px rgba(255,210,63,.14)}
+.mic svg{width:36px;height:36px}
+h1{margin:0 0 10px;font-size:36px;line-height:1.05;letter-spacing:-.04em;font-weight:900;text-wrap:balance}
+p{margin:0;color:#a3a7b3}
+.b{display:block;margin-top:12px;padding:15px 20px;border-radius:999px;text-decoration:none;font-weight:800}
+.p{margin-top:28px;background:#ffd23f;color:#141414}.s{background:#171920;color:#f4f4f6;border:1px solid #2a2d37}
+.code{margin-top:28px;padding:18px;border-radius:22px;background:#171920;border:1px solid #2a2d37;font-size:15px}
+.row{display:flex;gap:8px;margin-top:12px}
+code{flex:1;min-width:0;padding:12px;border-radius:12px;background:#0b0c10;font-size:13px;overflow-wrap:anywhere;color:#f4f4f6}
+button{padding:0 16px;border:1px solid #2a2d37;border-radius:12px;background:#23262f;color:#f4f4f6;font:700 15px inherit;font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+</style></head><body>
+<main id="view-invite">
+  <a class="logo" href="/">Walkie<span>.</span></a>
+  <div class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#141414"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+  <h1>A friend wants to talk to you</h1>
+  <p id="lead">Hold a button, talk, and it plays on their phone right away.</p>
+  <a class="b p" id="open" href="walkie://">I have Walkie: open it</a>
+  <a class="b s" id="install" href="/install/">Install Walkie (Android)</a>
+  <div class="code" id="codebox" hidden>
+    <p>Link not opening? In the app: Friends → "Have an invite code"</p>
+    <div class="row"><code id="code"></code><button type="button" id="copy">Copy</button></div>
+  </div>
+</main>
+<main id="view-missing" hidden>
+  <a class="logo" href="/">Walkie<span>.</span></a>
+  <div class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#141414"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></svg></div>
+  <h1>Nobody's on this channel</h1>
+  <p>This page doesn't exist. The address may be old or mistyped.</p>
+  <a class="b p" href="/">Go to the home page</a>
+  <a class="b s" href="/guide.html">Open the guide</a>
 </main>
 <script>
-var m = location.pathname.match(/([0-9a-f]{24})/i);
-var code = m ? m[1].toLowerCase() : "";
-document.getElementById("code").textContent = code || "(no code in this link)";
-document.getElementById("open").href = code ? "walkie://invite/" + code : "walkie://";
+var el = function (id) { return document.getElementById(id); };
+if (!/^\/invite(\/|$)/i.test(location.pathname)) {
+  el('view-invite').hidden = true;
+  el('view-missing').hidden = false;
+  document.title = 'Page not found – Walkie';
+} else {
+  document.title = 'You\'re invited to Walkie';
+  var m = location.pathname.match(/([0-9a-f]{24})/i);
+  var code = m ? m[1].toLowerCase() : '';
+  if (code) {
+    el('open').href = 'walkie://invite/' + code;
+    el('install').href = '/install/#invite=' + code;
+    el('code').textContent = code;
+    el('codebox').hidden = false;
+    el('copy').addEventListener('click', function () {
+      var b = this;
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(code).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 2000); });
+    });
+  } else {
+    el('lead').textContent = 'This link has no invite code in it. Ask your friend to send a new one.';
+  }
+  if (!/Android/i.test(navigator.userAgent)) {
+    el('open').hidden = true;
+    if (code) el('lead').textContent = 'Walkie is Android-only for now. Open this link on an Android phone.';
+  }
+}
 </script></body></html>
