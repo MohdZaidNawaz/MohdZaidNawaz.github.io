@@ -1,5 +1,8 @@
 {
   "versionCode": 4,
   "url": "https://mohdzaidnawaz.github.io/install/",
-  "notes": "Headset button to talk, Quiet tile, voice effects, earpiece mode"
+  "apk": "https://github.com/MohdZaidNawaz/MohdZaidNawaz.github.io/releases/latest/download/walkie.apk",
+  "notes": "Headset button to talk, Quiet tile, voice effects, earpiece mode",
+  "runtime": "1cc5353776f955cad9795b0932634f0b2f3d9deb",
+  "build": 5
 }
